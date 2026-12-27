@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d1c">
+  <title>SHOP SDC — Formations numériques</title>
+  <style>
+    :root {
+      --bg: #0c0a14;
+      --panel: #151221;
+      --panel-2: #1c182b;
+      --line: rgba(210, 202, 230, .15);
+      --text: #f3f0fa;
+      --muted: #aaa4b9;
+      --violet: #9b7bdb;
+      --violet-bright: #b69aef;
+      --silver: #d7d4df;
+      --success: #8ed6b0;
+      --shadow: 0 22px 70px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(116,76,176,.19), transparent 38%),
+        radial-gradient(ellipse at 90% 30%, rgba(85,77,125,.13), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    button, input { font: inherit; }
+    .hidden { display: none !important; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      min-height: 82px; display:flex; align-items:center; justify-content:space-between;
+      border-bottom: 1px solid var(--line); gap: 18px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.16em; }
+    .brand-mark {
+      width:38px; height:38px; border:1px solid rgba(215,212,223,.5);
+      border-radius:12px; display:grid; place-items:center; color:var(--silver);
+      background:linear-gradient(145deg, rgba(155,123,219,.28), rgba(255,255,255,.03));
+      box-shadow: inset 0 0 20px rgba(155,123,219,.12);
+    }
+    .brand small { display:block; color:var(--muted); font-size:9px; letter-spacing:.25em; margin-top:3px; }
+    .header-right { display:flex; align-items:center; gap:14px; color:var(--muted); font-size:13px; }
+    .pill { border:1px solid var(--line); padding:8px 12px; border-radius:99px; }
+    main { padding: 48px 0 70px; }
+    .eyebrow { color:var(--violet-bright); text-transform:uppercase; letter-spacing:.22em; font-size:11px; font-weight:700; }
+    h1 { font-size:clamp(34px, 6vw, 58px); line-height:1.04; letter-spacing:-.045em; margin:14px 0; }
+    .silver { color:var(--silver); }
+    .lead { max-width:650px; color:var(--muted); line-height:1.7; font-size:16px; }
+    .hero { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:34px; }
+    .hero-note { color:var(--muted); font-size:12px; line-height:1.6; text-align:right; max-width:190px; }
+    .catalogue { display:grid; grid-template-columns:repeat( auto-fit, minmax(230px, 1fr)); gap:16px; }
+    .course {
+      background:linear-gradient(155deg, rgba(30,25,46,.96), rgba(18,15,29,.96));
+      border:1px solid var(--line); border-radius:18px; padding:22px; min-height:230px;
+      display:flex; flex-direction:column; box-shadow:var(--shadow); transition:.2s ease;
+    }
+    .course:hover { transform:translateY(-4px); border-color:rgba(182,154,239,.55); }
+    .course-icon { width:43px; height:43px; border-radius:13px; display:grid; place-items:center;
+      color:var(--violet-bright); background:rgba(155,123,219,.13); border:1px solid rgba(155,123,219,.22); font-size:19px; }
+    .course h3 { font-size:18px; margin:18px 0 8px; }
+    .course p { color:var(--muted); font-size:13px; line-height:1.55; margin:0 0 20px; }
+    .course-bottom { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .price { color:var(--silver); font-size:20px; font-weight:750; }
+    .btn {
+      border:0; border-radius:11px; padding:11px 15px; color:#130f1d; font-weight:750;
+      background:linear-gradient(135deg, #c8b7ed, #9272cb); cursor:pointer; transition:.18s;
+    }
+    .btn:hover { filter:brightness(1.09); transform:translateY(-1px); }
+    .btn.secondary { background:transparent; color:var(--silver); border:1px solid var(--line); }
+    .btn.full { width:100%; }
+    .notice { margin-top:22px; padding:15px 17px; border:1px solid var(--line); border-radius:13px;
+      color:var(--muted); font-size:12px; line-height:1.6; background:rgba(255,255,255,.025); }
+    .notice strong { color:var(--silver); }
+    .login-wrap { min-height:calc(100vh - 155px); display:grid; place-items:center; }
+    .login-card { width:min(440px,100%); background:linear-gradient(145deg,#1d1830,#12101c);
+      border:1px solid var(--line); border-radius:22px; padding:34px; box-shadow:var(--shadow); }
+    .login-card h1 { font-size:34px; margin:16px 0 10px; }
+    .login-card p { color:var(--muted); line-height:1.6; font-size:14px; }
+    label { display:block; font-size:12px; color:var(--silver); margin:22px 0 8px; }
+    input { width:100%; padding:14px 15px; color:var(--text); background:#0e0b17;
+      border:1px solid var(--line); border-radius:11px; outline:none; }
+    input:focus { border-color:var(--violet); box-shadow:0 0 0 3px rgba(155,123,219,.12); }
+    .form-error { color:#ffaaa9; font-size:12px; min-height:18px; margin:8px 0 12px; }
+    .detail { max-width:800px; margin:0 auto; }
+    .back { margin-bottom:24px; }
+    .detail-panel { padding:clamp(24px,5vw,44px); border:1px solid var(--line); border-radius:22px;
+      background:linear-gradient(145deg,rgba(31,26,47,.98),rgba(17,14,27,.98)); box-shadow:var(--shadow); }
+    .detail-panel h1 { font-size:clamp(32px,5vw,48px); }
+    .detail-panel .lead { max-width:680px; }
+    .detail-meta { display:flex; gap:12px; flex-wrap:wrap; margin:24px 0; }
+    .detail-meta span { padding:9px 12px; border:1px solid var(--line); border-radius:99px; color:var(--silver); font-size:12px; }
+    .detail-panel h2 { font-size:16px; margin-top:28px; }
+    .detail-panel ul { color:var(--muted); line-height:1.9; padding-left:20px; }
+    .detail-actions { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:30px; padding-top:24px; border-top:1px solid var(--line); }
+    footer { border-top:1px solid var(--line); padding:22px 0 30px; color:#817b90; font-size:11px; line-height:1.6; }
+    .user-email { max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    @media(max-width:650px) {
+      header { min-height:72px; }
+      .header-right .pill { display:none; }
+      main { padding-top:34px; }
+      .hero { display:block; }
+      .hero-note { text-align:left; margin-top:16px; max-width:none; }
+      .detail-actions { align-items:flex-start; flex-direction:column; }
+      .detail-actions .btn { width:100%; }
+      .login-card { padding:25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>SHOP SDC<small>FORMATIONS NUMÉRIQUES</small></div>
+      </div>
+      <div class="header-right">
+        <span class="pill">Espace de formation</span>
+        <span id="headerEmail" class="user-email"></span>
+        <button id="logoutBtn" class="btn secondary hidden" type="button">Déconnexion</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="loginScreen" class="login-wrap">
+        <div class="login-card">
+          <div class="eyebrow">Accès membre · SDC</div>
+          <h1>Bienvenue sur <span class="silver">SHOP SDC.</span></h1>
+          <p>Connecte-toi avec ton adresse e-mail pour découvrir le catalogue de formations.</p>
+          <form id="loginForm" novalidate>
+            <label for="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" placeholder="nom@exemple.com" autocomplete="email" required>
+            <div id="formError" class="form-error" aria-live="polite"></div>
+            <button class="btn full" type="submit">Accéder au catalogue&nbsp; →</button>
+          </form>
+          <div class="notice">Démo uniquement : cette connexion vérifie le format de l’adresse e-mail dans ton navigateur. Elle ne crée pas de compte et ne protège pas réellement les données.</div>
+        </div>
+      </section>
+
+      <section id="catalogueScreen" class="hidden">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Bibliothèque SDC</div>
+            <h1>Développe tes <span class="silver">compétences.</span></h1>
+            <p class="lead">Des formations accessibles pour mieux comprendre le numérique, protéger tes informations et développer tes connaissances.</p>
+          </div>
+          <div class="hero-note">05 FORMATIONS<br><span class="silver">Apprendre · Comprendre · Se protéger</span></div>
+        </div>
+        <div id="catalogue" class="catalogue"></div>
+        <div class="notice"><strong>Information importante :</strong> les prix sont affichés à titre indicatif. Aucun paiement n’est effectué sur ce site. Toute commande ou transaction doit être organisée et gérée par un adulte responsable.</div>
+      </section>
+
+      <section id="detailScreen" class="hidden">
+        <div class="detail">
+          <button id="backBtn" class="btn secondary back" type="button">← Retour au catalogue</button>
+          <div id="detailContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      SHOP SDC · Présentation de formations numériques.<br>
+      Les contenus liés à l’OSINT et au CSINT doivent être utilisés de manière légale, respectueuse de la vie privée et sans ciblage ni harcèlement.
+    </footer>
+  </div>
+
+  <script>
+    const courses = [
+      {
+        id: 1, title: "Protection sur les réseaux", price: 10, icon: "◇",
+        short: "Adopte de bons réflexes pour protéger tes comptes et tes informations personnelles.",
+        description: "Une introduction pratique aux bons réflexes de sécurité sur les réseaux sociaux et les plateformes en ligne.",
+        points: ["Paramétrer la confidentialité de ses profils", "Créer et protéger ses mots de passe", "Repérer les messages et liens suspects", "Gérer ses informations personnelles et son empreinte numérique"]
+      },
+      {
+        id: 2, title: "Apprendre l’OSINT", price: 15, icon: "⌕",
+        short: "Découvre la recherche à partir de sources ouvertes et l’analyse responsable d’informations publiques.",
+        description: "Comprends les principes de l’OSINT (Open Source Intelligence) : rechercher, recouper et évaluer des informations accessibles publiquement, dans un cadre légal et éthique.",
+        points: ["Comprendre les sources ouvertes et leurs limites", "Évaluer la fiabilité d’une information", "Vérifier des images et des contenus publics", "Respecter la vie privée et éviter le ciblage de personnes"]
+      },
+      {
+        id: 3, title: "Apprendre le CSINT", price: 15, icon: "⌘",
+        short: "Explore les notions de renseignement cyber et les méthodes d’analyse défensive.",
+        description: "Une initiation aux notions de CSINT orientée compréhension des risques numériques, analyse défensive et bonnes pratiques.",
+        points: ["Découvrir le vocabulaire et les concepts de base", "Comprendre les indicateurs de risque en ligne", "Organiser et documenter des observations non intrusives", "Appliquer un cadre légal et respectueux"]
+      },
+      {
+        id: 4, title: "Apprendre le développement", price: 20, icon: "</>",
+        short: "Découvre les bases du code et construis tes premières pages web.",
+        description: "Une première approche du développement web pour comprendre comment fonctionne un site et créer tes propres projets simples.",
+        points: ["Comprendre HTML, CSS et JavaScript", "Structurer une page web", "Créer une interface adaptée au mobile", "Tester et corriger les erreurs courantes"]
+      },
+      {
+        id: 5, title: "Reconnaître les arnaqueurs", price: 10, icon: "◎",
+        short: "Apprends à identifier les signaux d’alerte et à réagir face aux tentatives d’escroquerie.",
+        description: "Apprends à repérer les techniques courantes d’arnaque et à prendre le temps de vérifier avant de répondre ou de payer.",
+        points: ["Repérer les faux profils et les usurpations", "Identifier les messages qui mettent la pression", "Vérifier une offre, un lien ou une demande", "Savoir signaler et demander de l’aide"]
+      }
+    ];
+
+    const loginScreen = document.getElementById("loginScreen");
+    const catalogueScreen = document.getElementById("catalogueScreen");
+    const detailScreen = document.getElementById("detailScreen");
+    const headerEmail = document.getElementById("headerEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function showScreen(screen) {
+      [loginScreen, catalogueScreen, detailScreen].forEach(s => s.classList.add("hidden"));
+      screen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCatalogue() {
+      const root = document.getElementById("catalogue");
+      root.innerHTML = courses.map(course => `
+        <article class="course">
+          <div class="course-icon" aria-hidden="true">${course.icon}</div>
+          <h3>${course.title}</h3>
+          <p>${course.short}</p>
+          <div class="course-bottom">
+            <span class="price">${course.price} €</span>
+            <button class="btn" type="button" data-course="${course.id}">Découvrir</button>
+          </div>
+        </article>
+      `).join("");
+      root.querySelectorAll("[data-course]").forEach(button => {
+        button.addEventListener("click", () => openCourse(Number(button.dataset.course)));
+      });
+    }
+
+    function openCourse(id) {
+      const course = courses.find(item => item.id === id);
+      if (!course) return;
+      document.getElementById("detailContent").innerHTML = `
+        <article class="detail-panel">
+          <div class="course-icon" aria-hidden="true">${course.icon}</div>
+          <div class="eyebrow" style="margin-top:22px">Formation SDC · Fiche détaillée</div>
+          <h1>${course.title}</h1>
+          <p class="lead">${course.description}</p>
+          <div class="detail-meta">
+            <span>Prix affiché : <strong>${course.price} €</strong></span>
+            <span>Formation débutant</span>
+            <span>Accès pédagogique</span>
+          </div>
+          <h2>Ce que tu vas découvrir</h2>
+          <ul>${course.points.map(point => `<li>${point}</li>`).join("")}</ul>
+          <div class="detail-actions">
+            <div><div class="eyebrow">Prix de la formation</div><div class="price">${course.price} €</div></div>
+            <button class="btn" id="adultInfoBtn" type="button">Demander des informations</button>
+          </div>
+          <p id="adultInfo" class="notice hidden">Aucun paiement n’est disponible sur cette démonstration. Pour toute inscription ou transaction, demande à un adulte responsable de gérer la démarche.</p>
+        </article>
+      `;
+      document.getElementById("adultInfoBtn").addEventListener("click", () => {
+        document.getElementById("adultInfo").classList.remove("hidden");
+      });
+      showScreen(detailScreen);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const emailInput = document.getElementById("email");
+      const error = document.getElementById("formError");
+      const email = emailInput.value.trim();
+      if (!email || !emailInput.checkValidity()) {
+        error.textContent = "Entre une adresse e-mail valide pour continuer.";
+        emailInput.focus();
+        return;
+      }
+      error.textContent = "";
+      // Démonstration locale uniquement : aucune authentification réelle.
+      headerEmail.textContent = email;
+      logoutBtn.classList.remove("hidden");
+      renderCatalogue();
+      showScreen(catalogueScreen);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => showScreen(catalogueScreen));
+    logoutBtn.addEventListener("click", () => {
+      headerEmail.textContent = "";
+      logoutBtn.classList.add("hidden");
+      document.getElementById("email").value = "";
+      showScreen(loginScreen);
+    });
+  </script>
+</body>
+</html>
